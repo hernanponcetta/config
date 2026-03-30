@@ -1,0 +1,109 @@
+{
+  "ssh_connections": [
+    {
+      "host": "213.192.2.123",
+      "username": "root",
+      "port": 40115,
+      "args": [
+        "-i",
+        "~/.ssh/id_ed25519"
+      ],
+      "projects": [
+        {
+          "paths": [
+            "/workspace"
+          ]
+        }
+      ]
+    },
+    {
+      "host": "213.192.2.123",
+      "username": "root",
+      "port": 40142,
+      "args": [
+        "-i",
+        "~/.ssh/id_ed25519"
+      ],
+      "projects": [
+        {
+          "paths": [
+            "/workspace"
+          ]
+        }
+      ]
+    },
+    {
+      "host": "213.192.2.123",
+      "username": "root",
+      "port": 40078,
+      "args": [
+        "-i",
+        "~/.ssh/id_ed25519"
+      ],
+      "projects": [
+        {
+          "paths": [
+            "/workspace"
+          ]
+        }
+      ]
+    }
+  ],
+  "lsp": {
+    "vtsls": {
+      "settings": {
+        "typescript": {
+          "updateImportsOnFileMove": {
+            "enabled": "always",
+          },
+        },
+        "javascript": {
+          "updateImportsOnFileMove": {
+            "enabled": "always",
+          },
+        },
+      },
+      "enable_lsp_tasks": true,
+    },
+  },
+  "edit_predictions": {
+    "provider": "zed",
+  },
+  "vim_mode": false,
+  "file_scan_exclusions": [
+    "**/._*",
+    "**/.git",
+    "**/.svn",
+    "**/.hg",
+    "**/CVS",
+    "**/.DS_Store",
+    "**/Thumbs.db",
+    "**/.classpath",
+    "**/.settings",
+  ],
+  "show_edit_predictions": false,
+  "agent": {
+    "default_model": {
+      "enable_thinking": true,
+      "provider": "openrouter",
+      "model": "moonshotai/kimi-k2.5",
+    },
+    "default_profile": "write",
+    "single_file_review": false,
+  },
+  "ui_font_size": 14,
+  "buffer_font_size": 12,
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "One Dark",
+  },
+  "languages": {
+    "C": {
+      "tab_size": 2,
+    },
+    "C++": {
+      "tab_size": 2,
+    },
+  },
+}
