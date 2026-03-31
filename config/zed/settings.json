@@ -1,4 +1,9 @@
 {
+  "agent_servers": {
+    "opencode": {
+      "type": "registry"
+    }
+  },
   "ssh_connections": [
     {
       "host": "213.192.2.123",
