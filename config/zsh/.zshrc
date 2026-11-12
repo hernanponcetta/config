@@ -1,6 +1,9 @@
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 
+# Homebrew first so its binaries (python3, pip3, ...) are not shadowed by /usr/bin
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
@@ -135,3 +138,19 @@ esac
 export PATH=/Users/hernan/.opencode/bin:$PATH
 
 . "$HOME/.local/bin/env"
+
+export PATH="$PATH":"$HOME/.pub-cache/bin"
+
+## [Completion]
+## Completion scripts setup. Remove the following line to uninstall
+[[ -f /Users/hernan/.dart-cli-completion/zsh-config.zsh ]] && . /Users/hernan/.dart-cli-completion/zsh-config.zsh || true
+## [/Completion]
+
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/hernan/.lmstudio/bin"
+# End of LM Studio CLI section
+
+
+# Unity CLI
+. "/Users/hernan/.unity/env"
