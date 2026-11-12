@@ -1,114 +1,103 @@
 {
-  "agent_servers": {
-    "opencode": {
-      "type": "registry"
-    }
-  },
-  "ssh_connections": [
-    {
-      "host": "213.192.2.123",
-      "username": "root",
-      "port": 40115,
-      "args": [
-        "-i",
-        "~/.ssh/id_ed25519"
-      ],
-      "projects": [
-        {
-          "paths": [
-            "/workspace"
-          ]
-        }
-      ]
-    },
-    {
-      "host": "213.192.2.123",
-      "username": "root",
-      "port": 40142,
-      "args": [
-        "-i",
-        "~/.ssh/id_ed25519"
-      ],
-      "projects": [
-        {
-          "paths": [
-            "/workspace"
-          ]
-        }
-      ]
-    },
-    {
-      "host": "213.192.2.123",
-      "username": "root",
-      "port": 40078,
-      "args": [
-        "-i",
-        "~/.ssh/id_ed25519"
-      ],
-      "projects": [
-        {
-          "paths": [
-            "/workspace"
-          ]
-        }
-      ]
-    }
-  ],
-  "lsp": {
-    "vtsls": {
-      "settings": {
-        "typescript": {
-          "updateImportsOnFileMove": {
-            "enabled": "always",
-          },
-        },
-        "javascript": {
-          "updateImportsOnFileMove": {
-            "enabled": "always",
-          },
-        },
-      },
-      "enable_lsp_tasks": true,
-    },
-  },
-  "edit_predictions": {
-    "provider": "zed",
-  },
-  "vim_mode": false,
-  "file_scan_exclusions": [
-    "**/._*",
-    "**/.git",
-    "**/.svn",
-    "**/.hg",
-    "**/CVS",
-    "**/.DS_Store",
-    "**/Thumbs.db",
-    "**/.classpath",
-    "**/.settings",
-  ],
-  "show_edit_predictions": false,
-  "agent": {
-    "default_model": {
-      "enable_thinking": true,
-      "provider": "openrouter",
-      "model": "moonshotai/kimi-k2.5",
-    },
-    "default_profile": "write",
-    "single_file_review": false,
-  },
-  "ui_font_size": 14,
-  "buffer_font_size": 12,
-  "theme": {
-    "mode": "system",
-    "light": "One Light",
-    "dark": "One Dark",
-  },
-  "languages": {
-    "C": {
-      "tab_size": 2,
-    },
-    "C++": {
-      "tab_size": 2,
-    },
-  },
+	"cli_default_open_behavior": "new_window",
+ "project_panel": {
+  "dock": "left"
+ },
+ "outline_panel": {
+  "dock": "left"
+ },
+ "collaboration_panel": {
+  "dock": "left"
+ },
+ "git_panel": {
+  "dock": "left"
+ },
+ "agent_servers": {
+		"opencode": {
+			"type": "registry"
+		}
+	},
+	"lsp": {
+		"vtsls": {
+			"settings": {
+				"typescript": {
+					"updateImportsOnFileMove": {
+						"enabled": "always"
+					}
+				},
+				"javascript": {
+					"updateImportsOnFileMove": {
+						"enabled": "always"
+					}
+				}
+			},
+			"enable_lsp_tasks": true
+		}
+	},
+	"edit_predictions": {
+		"provider": "zed"
+	},
+	"vim_mode": false,
+	"file_scan_exclusions": [
+		"**/._*",
+		"**/.git",
+		"**/.svn",
+		"**/.hg",
+		"**/CVS",
+		"**/.DS_Store",
+		"**/Thumbs.db",
+		"**/.classpath",
+		"**/.settings"
+	],
+	"show_edit_predictions": true,
+	"agent": {
+		"sidebar_side": "right",
+  "dock": "right",
+  "default_model": {
+			"enable_thinking": false,
+			"provider": "openrouter",
+			"model": "moonshotai/kimi-k2.5"
+		},
+		"default_profile": "write",
+		"single_file_review": false
+	},
+	"ui_font_size": 14,
+	"buffer_font_size": 12,
+	"theme": {
+		"mode": "system",
+		"light": "One Light",
+		"dark": "One Dark"
+	},
+	"languages": {
+		"C": {
+			"tab_size": 2
+		},
+		"C++": {
+			"tab_size": 2
+		},
+		"JavaScript": {
+			"formatter": { "language_server": { "name": "biome" } },
+			"code_actions_on_format": {
+				"source.fixAll.biome": true,
+				"source.organizeImports.biome": true
+			}
+		},
+		"TypeScript": {
+			"formatter": { "language_server": { "name": "biome" } },
+			"code_actions_on_format": {
+				"source.fixAll.biome": true,
+				"source.organizeImports.biome": true
+			}
+		},
+		"TSX": {
+			"formatter": { "language_server": { "name": "biome" } },
+			"code_actions_on_format": {
+				"source.fixAll.biome": true,
+				"source.organizeImports.biome": true
+			}
+		},
+		"JSON": { "formatter": { "language_server": { "name": "biome" } } },
+		"JSONC": { "formatter": { "language_server": { "name": "biome" } } },
+		"CSS": { "formatter": { "language_server": { "name": "biome" } } }
+	}
 }
