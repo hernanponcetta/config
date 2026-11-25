@@ -1,5 +1,8 @@
 {
-	"cli_default_open_behavior": "new_window",
+	"git": {
+  "diff_base": "head"
+ },
+ "cli_default_open_behavior": "new_window",
  "project_panel": {
   "dock": "left"
  },
@@ -13,10 +16,20 @@
   "dock": "left"
  },
  "agent_servers": {
-		"opencode": {
-			"type": "registry"
-		}
-	},
+     "opencode": {
+       "type": "custom",
+       "command": "/bin/sh",
+       "args": [
+         "-lc",
+         "exec \"$(command -v opencode || echo $HOME/.opencode/bin/opencode)\" acp"
+       ],
+       "default_config_options": {
+         "effort": "default",
+         "mode": "build",
+         "model": "opencode-go/kimi-k2.7-code"
+       }
+     }
+   },
 	"lsp": {
 		"vtsls": {
 			"settings": {
@@ -51,12 +64,14 @@
 	],
 	"show_edit_predictions": true,
 	"agent": {
-		"sidebar_side": "right",
+		"threads_sidebar": {
+   "position": "right"
+  },
   "dock": "right",
   "default_model": {
-			"enable_thinking": false,
-			"provider": "openrouter",
-			"model": "moonshotai/kimi-k2.5"
+			"enable_thinking": true,
+			"provider": "opencode",
+			"model": "go/kimi-k2.7-code"
 		},
 		"default_profile": "write",
 		"single_file_review": false

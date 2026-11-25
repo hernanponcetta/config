@@ -154,3 +154,6 @@ export PATH="$PATH:/Users/hernan/.lmstudio/bin"
 
 # Unity CLI
 . "/Users/hernan/.unity/env"
+
+# metavr
+export PATH="/Users/hernan/.metavr/bin:$PATH"
