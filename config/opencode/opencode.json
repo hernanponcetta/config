@@ -1,0 +1,52 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "~/.config/opencode/rules/*.md"
+  ],
+  "mcp": {
+    "context7": {
+      "enabled": true,
+      "headers": {
+        "CONTEXT7_API_KEY": "{file:~/.config/opencode/context7-api-key}"
+      },
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "metavr": {
+      "command": [
+        "/bin/sh",
+        "-c",
+        "exec \"$HOME/.metavr/bin/metavr\" mcp server --update"
+      ],
+      "enabled": false,
+      "type": "local"
+    }
+  },
+  "provider": {
+    "bionic": {
+      "models": {
+        "qwen2.5-1.5b-instruct": {
+          "name": "Qwen2.5 1.5B Instruct",
+          "tool_call": true
+        },
+        "qwen2.5-coder-7b-instruct": {
+          "name": "Qwen2.5 Coder 7B Instruct",
+          "tool_call": true
+        },
+        "qwen3.5-2b": {
+          "name": "Qwen3.5 2B",
+          "tool_call": true
+        },
+        "qwen3.8-9b-distill": {
+          "name": "Qwen3.8 9B",
+          "tool_call": true
+        }
+      },
+      "name": "Bionic",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://localhost:1234/v1"
+      }
+    }
+  }
+}
