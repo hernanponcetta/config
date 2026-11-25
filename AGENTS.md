@@ -5,24 +5,46 @@ This repository contains personal macOS configuration files (dotfiles) for devel
 ## Repository Structure
 
 ```
-config/
-├── zed/          # Zed editor settings
-├── zsh/          # Zsh shell configuration (.zshrc)
-├── ghostty/      # Ghostty terminal emulator config
-└── opencode/     # opencode CLI configuration
+.
+├── Brewfile      # Homebrew formulas, casks, and taps
+├── install.sh    # Install and link all configurations
+├── commands/     # Dependency setup and validation scripts
+└── config/
+    ├── zed/      # Zed settings and installer
+    ├── zsh/      # Zsh configuration and installer
+    ├── ghostty/  # Ghostty configuration and installer
+    ├── git/      # Git settings, local identity example, and installer
+    └── opencode/ # opencode configuration, rules, and installer
 ```
 
 ## Setup/Install Commands
 
-Install all configurations:
+Install Homebrew dependencies explicitly:
 ```bash
-# Run individual install scripts
+brew bundle --file=Brewfile
+```
+
+Install all configurations from the repository root:
+```bash
+bash install.sh
+```
+
+Run individual installers when only one configuration is needed:
+```bash
 bash config/zed/install.sh
 bash config/ghostty/install.sh
 bash config/opencode/install.sh
-
-# Or manually symlink configs to their expected locations
+bash config/git/install.sh
+bash config/zsh/install.sh
 ```
+
+Installers resolve paths relative to their own location and back up existing non-symlink paths before replacing them with symlinks. Dependency setup scripts are in `commands/`.
+
+### Local Secrets and Identity
+
+Store the Context7 key at `~/.config/opencode/context7-api-key` with permissions `600`. The tracked opencode configuration reads this file using `{file:...}` substitution; never copy the key into repository files. Restart opencode after changing its configuration.
+
+Store Git name and email in `~/.gitconfig.local`, using `config/git/config.local.example` as a template. The main Git configuration includes this local file, which must remain untracked.
 
 ## Configuration Style Guidelines
 
@@ -34,14 +56,14 @@ bash config/opencode/install.sh
 
 ### JSON Files (Zed, opencode)
 - Use 2-space indentation
-- Include trailing commas in multi-line objects
+- Use strict JSON syntax in `.json` files; trailing commas are only allowed in JSONC files
 - Keep related settings grouped together
 - Use descriptive keys; avoid abbreviations
 
 ### Shell Scripts
 - Use `#!/bin/bash` shebang
 - Quote all variable expansions: `"$VAR"`
-- Use `set -e` for scripts that should fail on error
+- Use `set -euo pipefail` for scripts that should fail on error
 - Prefer `[[ ]]` over `[ ]` for conditionals
 - Check if directories/files exist before creating/linking
 
@@ -53,18 +75,12 @@ bash config/opencode/install.sh
 
 ## Validation
 
-### JSON Validation
+Run all available checks from the repository root:
 ```bash
-# Validate JSON syntax
-python3 -m json.tool < config/zed/settings.json > /dev/null && echo "Valid JSON"
+bash commands/check.sh
 ```
 
-### Shell Script Validation
-```bash
-# Check shell script syntax
-bash -n config/zsh/.zshrc
-bash -n config/zed/install.sh
-```
+The script validates JSON, Git configuration, Bash scripts, `.zshrc`, and Brewfile syntax, then runs ShellCheck when it is installed. Test installers against a temporary `HOME` before running them against the live environment.
 
 ## Git Workflow
 
@@ -86,8 +102,10 @@ bash -n config/zed/install.sh
 ## Dependencies
 
 Tools configured in this repo:
+- Homebrew formulas and casks declared in `Brewfile`
 - Zed editor (https://zed.dev)
 - Ghostty terminal (https://mitchellh.com/ghostty)
+- Git and Git LFS
 - Oh My Zsh (https://ohmyz.sh)
 - nvm (Node Version Manager)
 - pnpm
@@ -96,7 +114,7 @@ Tools configured in this repo:
 ## Notes for AI Agents
 
 - This is a configuration repository, not a software project
-- No build system, tests, or package managers
-- Changes should be validated manually
+- No application build system is required; Homebrew dependencies are declared in `Brewfile`
+- Run `bash commands/check.sh` before committing changes
 - Prefer symlinking over copying when possible
-- Test configuration changes in a fresh environment when possible
+- Test configuration changes and installers with a temporary `HOME`
