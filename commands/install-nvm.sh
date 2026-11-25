@@ -1,6 +1,6 @@
 #!/bin/bash
 
-set -e
+set -euo pipefail
 
 NVM_DIR="$HOME/.nvm"
 

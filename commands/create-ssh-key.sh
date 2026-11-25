@@ -1,6 +1,6 @@
 #!/bin/bash
 
-set -e
+set -euo pipefail
 
 KEY_NAME="${1:-id_ed25519}"
 KEY_PATH="$HOME/.ssh/$KEY_NAME"
