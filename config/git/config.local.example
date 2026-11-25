@@ -1,0 +1,4 @@
+# Copy to ~/.gitconfig.local and replace the placeholder values.
+[user]
+	name = Your Name
+	email = you@example.com
