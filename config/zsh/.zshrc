@@ -62,3 +62,10 @@ export PATH="$HOME/.metavr/bin:$PATH"
 
 # Added by Antigravity CLI installer
 export PATH="/Users/hernan/.local/bin:$PATH"
+
+# oMLX: CLI shim path begin
+case ":$PATH:" in
+  *":$HOME/.omlx/bin:"*) ;;
+  *) export PATH="$HOME/.omlx/bin:$PATH" ;;
+esac
+# oMLX: CLI shim path end
