@@ -18,6 +18,7 @@ brew "pixman"
 brew "python@3.14"
 brew "qt@5"
 brew "sdl2-compat"
+brew "vim"
 
 cask "eim-gui"
 cask "flutter"

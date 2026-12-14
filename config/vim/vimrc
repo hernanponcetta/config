@@ -1,0 +1,41 @@
+" Minimal Vim configuration
+
+set nocompatible
+
+" Enable filetype detection, plugins, and indentation
+filetype plugin indent on
+syntax enable
+
+" General editor behavior
+set encoding=utf-8
+set backspace=indent,eol,start
+set hidden
+set mouse=a
+set clipboard=unnamed
+set updatetime=300
+
+" UI and navigation
+set number
+set ruler
+set showcmd
+set wildmenu
+set laststatus=2
+set splitright
+set splitbelow
+
+" Search
+set ignorecase
+set smartcase
+set incsearch
+set hlsearch
+
+" Default indentation (overridden per filetype where appropriate)
+set expandtab
+set tabstop=4
+set shiftwidth=4
+set softtabstop=4
+set autoindent
+set smartindent
+
+" Load built-in matchit plugin for extended % matching
+silent! packadd! matchit

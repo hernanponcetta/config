@@ -14,7 +14,8 @@ This repository contains personal macOS configuration files (dotfiles) for devel
     ├── zsh/      # Zsh configuration and installer
     ├── ghostty/  # Ghostty configuration and installer
     ├── git/      # Git settings, local identity example, and installer
-    └── opencode/ # opencode configuration, rules, and installer
+    ├── opencode/ # opencode configuration, rules, and installer
+    └── vim/      # Vim configuration, Dart ftplugin, and installer
 ```
 
 ## Setup/Install Commands
@@ -36,6 +37,7 @@ bash config/ghostty/install.sh
 bash config/opencode/install.sh
 bash config/git/install.sh
 bash config/zsh/install.sh
+bash config/vim/install.sh
 ```
 
 Installers resolve paths relative to their own location and back up existing non-symlink paths before replacing them with symlinks. Dependency setup scripts are in `commands/`.
@@ -111,6 +113,7 @@ Tools configured in this repo:
 - pnpm
 - opencode CLI
 - Ollama (https://ollama.com)
+- Vim (https://www.vim.org)
 
 ## Notes for AI Agents
 
