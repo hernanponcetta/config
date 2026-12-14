@@ -32,7 +32,7 @@
 			"default_config_options": {
 				"effort": "default",
 				"mode": "build",
-				"model": "opencode-go/kimi-k2.7-code"
+				"model": "opencode-go/kimi-k3.1-pro"
 			}
 		}
 	},
@@ -89,9 +89,9 @@
 		},
 		"dock": "right",
 		"default_model": {
-			"enable_thinking": true,
-			"provider": "opencode",
-			"model": "go/kimi-k2.7-code"
+			"enable_thinking": false,
+			"provider": "ollama",
+			"model": "deepseek-coder-v2:latest"
 		},
 		"default_profile": "write",
 		"single_file_review": false
