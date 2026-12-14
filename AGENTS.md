@@ -110,6 +110,7 @@ Tools configured in this repo:
 - nvm (Node Version Manager)
 - pnpm
 - opencode CLI
+- Ollama (https://ollama.com)
 
 ## Notes for AI Agents
 
