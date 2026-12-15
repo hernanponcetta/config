@@ -1,156 +1,136 @@
 {
-	"diff_view_style": "unified",
- "terminal": {
-  "toolbar": {
-   "breadcrumbs": false
-  }
- },
- "window_title_format": "${projectName}${separator}${fileName}",
- "git": {
-		"diff_base": "head"
-	},
-	"cli_default_open_behavior": "new_window",
-	"project_panel": {
-		"dock": "left"
-	},
-	"outline_panel": {
-		"dock": "left"
-	},
-	"collaboration_panel": {
-		"dock": "left"
-	},
-	"git_panel": {
-		"show_count_badge": false,
-  "entry_primary_click_action": "file_diff",
-  "diff_stats": true,
-  "folder_indicator": "icon",
-  "file_icons": true,
-  "tree_view": true,
-  "dock": "left"
-	},
-	"agent_servers": {
-		"Antigravity": {
-			"default_config_options": {
-    "model": "gemini-4-hydrogen",
-    "mode": "auto"
-   },
-   "type": "custom",
-			"command": "agy",
-			"args": ["acp"]
-		},
-		"opencode": {
-			"type": "custom",
-			"command": "/bin/sh",
-			"args": ["-lc", "exec \"$(command -v opencode || echo $HOME/.opencode/bin/opencode)\" acp"],
-			"default_config_options": {
-				"effort": "default",
-				"mode": "build",
-				"model": "opencode-go/kimi-k3.1-pro"
-			}
-		}
-	},
-	"lsp": {
-		"vtsls": {
-			"settings": {
-				"typescript": {
-					"updateImportsOnFileMove": {
-						"enabled": "always"
-					}
-				},
-				"javascript": {
-					"updateImportsOnFileMove": {
-						"enabled": "always"
-					}
-				}
-			},
-			"enable_lsp_tasks": true
-		},
-		"biome": {
-			"settings": {
-				"inline_config": {
-					"formatter": {
-						"lineWidth": 120
-					},
-					"javascript": {
-						"formatter": {
-							"semicolons": "asNeeded"
-						}
-					}
-				}
-			}
-		}
-	},
-	"edit_predictions": {
-		"provider": "zed"
-	},
-	"vim_mode": false,
-	"file_scan_exclusions": [
-		"**/._*",
-		"**/.git",
-		"**/.svn",
-		"**/.hg",
-		"**/CVS",
-		"**/.DS_Store",
-		"**/Thumbs.db",
-		"**/.classpath",
-		"**/.settings"
-	],
-	"show_edit_predictions": true,
-	"agent": {
-		"commit_message_model": {
-   "provider": "opencode",
-   "model": "go/kimi-k3",
-   "enable_thinking": false
+  "scrollbar": {
+    "axes": {
+      "horizontal": false,
+    },
   },
-  "threads_sidebar": {
-			"position": "right"
-		},
-		"dock": "right",
-		"default_model": {
-			"enable_thinking": false,
-			"provider": "ollama",
-			"model": "deepseek-coder-v2:latest"
-		},
-		"default_profile": "write",
-		"single_file_review": false
-	},
-	"ui_font_size": 14,
-	"buffer_font_size": 12,
-	"theme": {
-		"mode": "system",
-		"light": "One Light",
-		"dark": "One Dark"
-	},
-	"languages": {
-		"C": {
-			"tab_size": 2
-		},
-		"C++": {
-			"tab_size": 2
-		},
-		"JavaScript": {
-			"formatter": { "language_server": { "name": "biome" } },
-			"code_actions_on_format": {
-				"source.fixAll.biome": true,
-				"source.organizeImports.biome": true
-			}
-		},
-		"TypeScript": {
-			"formatter": { "language_server": { "name": "biome" } },
-			"code_actions_on_format": {
-				"source.fixAll.biome": true,
-				"source.organizeImports.biome": true
-			}
-		},
-		"TSX": {
-			"formatter": { "language_server": { "name": "biome" } },
-			"code_actions_on_format": {
-				"source.fixAll.biome": true,
-				"source.organizeImports.biome": true
-			}
-		},
-		"JSON": { "formatter": { "language_server": { "name": "biome" } } },
-		"JSONC": { "formatter": { "language_server": { "name": "biome" } } },
-		"CSS": { "formatter": { "language_server": { "name": "biome" } } }
-	}
+  "diff_view_style": "unified",
+  "terminal": {
+    "dock": "bottom",
+    "toolbar": {
+      "breadcrumbs": false,
+    },
+  },
+  "window_title_format": "${projectName}${separator}${fileName}",
+  "git": {
+    "diff_base": "head",
+  },
+  "cli_default_open_behavior": "new_window",
+  "project_panel": {
+    "dock": "right",
+  },
+  "outline_panel": {
+    "dock": "left",
+  },
+  "collaboration_panel": {
+    "dock": "left",
+  },
+  "git_panel": {
+    "default_width": 640.0,
+    "show_count_badge": false,
+    "entry_primary_click_action": "file_diff",
+    "diff_stats": true,
+    "folder_indicator": "icon",
+    "file_icons": true,
+    "tree_view": true,
+    "dock": "right",
+  },
+  "agent_servers": {
+    "Antigravity": {
+      "default_config_options": {
+        "model": "gemini-4-hydrogen",
+        "mode": "auto",
+      },
+      "type": "custom",
+      "command": "agy",
+      "args": ["acp"],
+    },
+    "opencode": {
+      "type": "custom",
+      "command": "/bin/sh",
+      "args": [
+        "-lc",
+        "exec \"$(command -v opencode || echo $HOME/.opencode/bin/opencode)\" acp",
+      ],
+      "default_config_options": {
+        "effort": "default",
+        "mode": "build",
+        "model": "opencode-go/kimi-k3.1-pro",
+      },
+    },
+  },
+  "lsp": {
+    "vtsls": {
+      "settings": {
+        "typescript": {
+          "updateImportsOnFileMove": {
+            "enabled": "always",
+          },
+        },
+        "javascript": {
+          "updateImportsOnFileMove": {
+            "enabled": "always",
+          },
+        },
+      },
+      "enable_lsp_tasks": true,
+    },
+    "biome": {
+      "settings": {
+        "inline_config": {
+          "formatter": {
+            "lineWidth": 120,
+          },
+          "javascript": {
+            "formatter": {
+              "semicolons": "asNeeded",
+            },
+          },
+        },
+      },
+    },
+  },
+  "edit_predictions": {
+    "provider": "zed",
+  },
+  "vim_mode": false,
+  "file_scan_exclusions": [
+    "**/._*",
+    "**/.git",
+    "**/.svn",
+    "**/.hg",
+    "**/CVS",
+    "**/.DS_Store",
+    "**/Thumbs.db",
+    "**/.classpath",
+    "**/.settings",
+  ],
+  "show_edit_predictions": true,
+  "agent": {
+    "flexible": false,
+    "commit_message_model": {
+      "provider": "opencode",
+      "model": "go/kimi-k3",
+      "enable_thinking": false,
+    },
+    "threads_sidebar": {
+      "position": "right",
+    },
+    "dock": "right",
+    "default_model": {
+      "enable_thinking": false,
+      "provider": "ollama",
+      "model": "deepseek-coder-v2:latest",
+    },
+    "default_profile": "write",
+    "single_file_review": false,
+  },
+  "ui_font_size": 14,
+  "buffer_font_size": 12,
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "One Dark",
+  },
+  "languages": {},
 }
