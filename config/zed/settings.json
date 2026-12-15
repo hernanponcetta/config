@@ -1,5 +1,12 @@
 {
-	"git": {
+	"diff_view_style": "unified",
+ "terminal": {
+  "toolbar": {
+   "breadcrumbs": false
+  }
+ },
+ "window_title_format": "${projectName}${separator}${fileName}",
+ "git": {
 		"diff_base": "head"
 	},
 	"cli_default_open_behavior": "new_window",
@@ -13,7 +20,13 @@
 		"dock": "left"
 	},
 	"git_panel": {
-		"dock": "left"
+		"show_count_badge": false,
+  "entry_primary_click_action": "file_diff",
+  "diff_stats": true,
+  "folder_indicator": "icon",
+  "file_icons": true,
+  "tree_view": true,
+  "dock": "left"
 	},
 	"agent_servers": {
 		"Antigravity": {
@@ -84,7 +97,12 @@
 	],
 	"show_edit_predictions": true,
 	"agent": {
-		"threads_sidebar": {
+		"commit_message_model": {
+   "provider": "opencode",
+   "model": "go/kimi-k3",
+   "enable_thinking": false
+  },
+  "threads_sidebar": {
 			"position": "right"
 		},
 		"dock": "right",
