@@ -39,3 +39,47 @@ set smartindent
 
 " Load built-in matchit plugin for extended % matching
 silent! packadd! matchit
+
+" LSP configuration (yegappan/lsp; installed via commands/install-vim-lsp.sh)
+let g:lsp_options = {
+    \ 'autoHighlightDiags': v:true,
+    \ 'semanticHighlight': v:true,
+    \ 'semanticHighlightDelay': 250,
+    \ 'showDiagInPopup': v:true,
+    \ }
+
+let g:lsp_servers = [
+    \ {
+    \   'name': 'dartls',
+    \   'filetype': 'dart',
+    \   'path': 'dart',
+    \   'args': ['language-server', '--protocol=lsp', '--client-id=vim'],
+    \   'rootSearch': ['pubspec.yaml', '.git/'],
+    \ },
+    \ ]
+
+augroup VimLspKeymaps
+    autocmd!
+    autocmd User LspAttached call s:OnLspAttached()
+    autocmd User LspDetached call s:OnLspDetached()
+augroup END
+
+function! s:OnLspAttached() abort
+    nnoremap <buffer> <silent> gd <cmd>LspGotoDefinition<cr>
+    nnoremap <buffer> <silent> K <cmd>LspHover<cr>
+    nnoremap <buffer> <silent> [d <cmd>LspDiag prev<cr>
+    nnoremap <buffer> <silent> ]d <cmd>LspDiag next<cr>
+    nnoremap <buffer> <silent> <leader>rn <cmd>LspRename<cr>
+    nnoremap <buffer> <silent> <leader>ca <cmd>LspCodeAction<cr>
+    nnoremap <buffer> <silent> <leader>f <cmd>LspFormat<cr>
+endfunction
+
+function! s:OnLspDetached() abort
+    silent! unmap <buffer> gd
+    silent! unmap <buffer> K
+    silent! unmap <buffer> [d
+    silent! unmap <buffer> ]d
+    silent! unmap <buffer> <leader>rn
+    silent! unmap <buffer> <leader>ca
+    silent! unmap <buffer> <leader>f
+endfunction
